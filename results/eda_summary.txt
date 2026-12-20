@@ -1,0 +1,155 @@
+Python 3.14.4 pandas 2.3.3 CPU threads 22
+RAM GiB 30.3
+train.csv (3241272, 21) duplicate pairs 0
+test.csv (979632, 20) duplicate pairs 0
+sample_submission.csv (979632, 3) duplicate pairs 0
+sample pairs OK, same order True
+Пропуски, %
+                                     train      test  delta_pp
+price_vs_user_logcat_median_7d    39.23907  39.58925   0.35018
+query                              0.00142   0.00000  -0.00142
+title                              0.00052   0.00102   0.00050
+user_history_present               0.00102   0.00000  -0.00102
+user_item_hours_since_view        99.51760  99.65303   0.13544
+user_item_views_7d                 0.00102   0.00000  -0.00102
+user_known                         0.00102   0.00000  -0.00102
+user_logcat_hours_since_view      38.36799  38.88174   0.51375
+user_logcat_median_view_price_7d  38.58396  39.06120   0.47724
+user_logcat_view_share_7d         25.79296  22.76253  -3.03043
+user_logcat_views_7d               0.00102   0.00000  -0.00102
+user_views_7d                      0.00102   0.00000  -0.00102
+train searches/items 95040 2549855 categories/locations 42 1332 unique query/title 32084 1715437
+train pctr invalid 0 price <=0 47153 negative age 0 inf 0 seen without hours 0
+test searches/items 29368 875823 categories/locations 42 1007 unique query/title 15077 635096
+test pctr invalid 0 price <=0 12813 negative age 0 inf 0 seen without hours 1
+train vary within search {'day': 0, 'category': 0, 'query': 0, 'location_id': 0, 'user_known': 1, 'user_history_present': 1, 'user_views_7d': 1}
+test vary within search {'day': 0, 'category': 0, 'query': 0, 'location_id': 0, 'user_known': 0, 'user_history_present': 0, 'user_views_7d': 0}
+Размер выдачи
+             train         test
+count  95040.00000  29368.00000
+mean      34.10429     33.35712
+std        9.23436      8.21483
+min        1.00000      1.00000
+10%       30.00000     30.00000
+50%       35.00000     35.00000
+90%       50.00000     35.00000
+95%       50.00000     50.00000
+99%       50.00000     50.00000
+max      100.00000    100.00000
+Target по строкам
+              n    share
+target                  
+0       3178626  0.98067
+1         61078  0.01884
+3          1568  0.00048
+active share 0.32925, active n 31292
+Among active: single 0.5322, contact 0.0442, mixed 0.0288, fixed order metric 0.0048
+Shared search IDs 0
+Доля известных из train среди непустых test
+                rows   unique
+item_id      0.11713  0.10075
+query        0.28107  0.14466
+title        0.39221  0.19828
+category     1.00000  1.00000
+location_id  0.97527  0.73088
+Train item singleton share 0.8324; p50/p90/p99/max [1.0, 2.0, 4.0, 110.0]
+Time split. Validation days [3, 4] strict label history through day 1
+Validation known item_id 0.1074
+Validation known query 0.258
+Все активные выдачи
+       groups     pctr    const   random     hit1  rec10  contact10
+scope                                                              
+all     31292  0.27486  0.17617  0.17593  0.14007  0.455    0.50582
+Отложенные выдачи
+       groups     pctr    const   random    hit1    rec10  contact10
+scope                                                               
+all     12335  0.26284  0.17594  0.17454  0.1336  0.43703    0.51133
+size_bin
+          groups     pctr    const   random     hit1    rec10  contact10
+size_bin                                                                
+21–50      29691  0.25598  0.15709  0.15670  0.12603  0.43198    0.46970
+11–20        665  0.48811  0.35740  0.35762  0.24962  0.79842    0.77381
+2–5          370  0.81127  0.73604  0.74671  0.56757  1.00000    1.00000
+6–10         362  0.65636  0.57553  0.57528  0.36740  1.00000    1.00000
+1            124  1.00000  1.00000  1.00000  1.00000  1.00000    1.00000
+51–100        80  0.17770  0.07723  0.07893  0.10000  0.31339    0.00000
+mixed
+       groups     pctr    const   random     hit1    rec10  contact10
+mixed                                                                
+False   30391  0.27383  0.17548  0.17535  0.13622  0.45511    0.54547
+True      901  0.30952  0.19926  0.19561  0.26970  0.45137    0.48461
+hist
+      groups     pctr    const   random     hit1    rec10  contact10
+hist                                                                
+1.0    26535  0.27672  0.17638  0.17544  0.14196  0.45673    0.50883
+0.0     4757  0.26448  0.17496  0.17869  0.12949  0.44534    0.47710
+seen
+       groups     pctr    const   random     hit1    rec10  contact10
+seen                                                                 
+False   27845  0.27143  0.17509  0.17517  0.13665  0.45189    0.49726
+True     3447  0.30253  0.18483  0.18214  0.16768  0.48011    0.54577
+Cold start на validation
+            groups     pctr    const   random     hit1    rec10  contact10
+cold                                                                      
+all new       3750  0.29173  0.19835  0.20224  0.15947  0.46308    0.54487
+<50% known    8058  0.24862  0.16539  0.16121  0.12112  0.42280    0.48659
+50–<100%       518  0.26594  0.16865  0.17203  0.12934  0.46282    0.58696
+all known        9  0.78055  0.69822  0.71574  0.77778  0.83333        NaN
+pctr ties train/test 0.0612 0.0670
+train days
+     groups     avg_n     pctr  history     seen   active    mixed     ndcg
+day                                                                        
+0     20258  34.37412  0.15891  0.75667  0.07503  0.32466  0.00933  0.28196
+1     19048  34.14957  0.15358  0.76468  0.08725  0.33715  0.01013  0.28490
+2     18349  33.73454  0.15960  0.76954  0.08306  0.32470  0.00981  0.28107
+3     18301  34.34971  0.15326  0.75829  0.07502  0.32446  0.00831  0.26206
+4     19084  33.89284  0.15307  0.76973  0.08059  0.33520  0.00980  0.26356
+test days
+     groups     avg_n     pctr  history     seen
+day                                             
+8      5965  33.34736  0.15329  0.82196  0.09371
+9      6255  33.08505  0.15472  0.80927  0.05675
+10     5627  33.65790  0.15481  0.79989  0.05953
+11     6107  33.23318  0.15105  0.73735  0.03766
+12     5414  33.50942  0.15738  0.70761  0.03158
+Децили pCTR
+            p   action  contact     gain  action_lift_pp  contact_lift_pp    rows
+pctr                                                                             
+0     0.02419  0.00767  0.00013  0.00794            -0.0              0.0  324191
+1     0.04546  0.01146  0.00025  0.01196            -0.0              0.0  324236
+2     0.06002  0.01570  0.00031  0.01632             0.0              0.0  324103
+3     0.07524  0.02031  0.00049  0.02129            -0.0             -0.0  324100
+4     0.09732  0.02594  0.00070  0.02734            -0.0             -0.0  324078
+5     0.15194  0.02849  0.00082  0.03012            -0.0              0.0  324092
+6     0.21786  0.01555  0.00036  0.01628            -0.0              0.0  324167
+7     0.24932  0.01788  0.00045  0.01877             0.0              0.0  324144
+8     0.27926  0.01755  0.00038  0.01832            -0.0              0.0  324045
+9     0.33259  0.03273  0.00095  0.03463             0.0              0.0  324116
+Повторные просмотры
+                          p   action  contact     gain  action_lift_pp  contact_lift_pp     rows
+user_item_views_7d                                                                              
+(-1.0, 0.0]         0.15310  0.01894  0.00046  0.01986        -0.03582         -0.00237  3225603
+(0.0, 1.0]          0.19708  0.08914  0.00436  0.09787         6.42866          0.36889    10545
+(1.0, 2.0]          0.19723  0.11705  0.00589  0.12883         9.17132          0.51999     2546
+(2.0, 5.0]          0.18974  0.12287  0.00823  0.13933         9.74897          0.75356     1823
+(5.0, inf]          0.21093  0.11773  0.01524  0.14820         9.25129          1.45458      722
+NaN                 0.14944  0.00000  0.00000  0.00000        -2.00302         -0.05186       33
+train query sample median chars / empty / digits / hidden 17.0 0.0 0.2748 0.0004
+train title sample median chars / empty / digits / hidden 30.0 0.0 0.4448 0.0006
+Покрытие запроса
+                    p   action  contact     gain  action_lift_pp  contact_lift_pp   rows
+coverage                                                                                
+(-1.0, 0.0]   0.13364  0.01335  0.00032  0.01399        -0.37784         -0.01155  46457
+(0.0, 0.33]   0.16727  0.02051  0.00044  0.02139         0.13635         -0.00434  11407
+(0.33, 0.66]  0.15914  0.01998  0.00046  0.02090         0.08425         -0.00206  45687
+(0.66, 0.99]  0.16254  0.02162  0.00083  0.02328         0.12832          0.03283  20448
+(0.99, 1.0]   0.16002  0.02249  0.00050  0.02350         0.20740          0.00020  45924
+Числа (-1 нет в запросе, 0 неполное совпадение, 1 полное)
+               p   action  contact     gain  action_lift_pp  contact_lift_pp    rows
+numeric                                                                             
+-1       0.14807  0.01827  0.00044  0.01914        -0.06073         -0.00329  123236
+ 0       0.17229  0.01823  0.00046  0.01914        -0.09465         -0.00208   21783
+ 1       0.16299  0.02385  0.00068  0.02522         0.38330          0.01808   24904
+Text sample: active n 1646 pctr 0.27511, coverage 0.22484
+test query sample median chars / empty / digits / hidden 17.0 0.0 0.2855 0.0
+test title sample median chars / empty / digits / hidden 30.0 0.0 0.4422 0.0007

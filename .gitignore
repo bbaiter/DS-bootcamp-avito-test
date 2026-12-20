@@ -1,0 +1,11 @@
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.csv
+*.gz
+eda_summary.txt
+.nlp_cache/
+nlp_summary.txt
+submissions/
+!results/*_summary.txt
+!results/*.csv
